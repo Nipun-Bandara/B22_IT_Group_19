@@ -1,6 +1,6 @@
 import { DataTable, Then, When } from '@badeball/cypress-cucumber-preprocessor';
 import { CatalogPage } from '../../pages';
-import { BADGE_COLOURS, M6World, nameTag, plantName } from './context';
+import { COLOURS, M6World, nameTag, plantName } from './context';
 
 const catalog = new CatalogPage();
 
@@ -45,7 +45,7 @@ Then('the card for {string} shows the {string} badge in {word}', function (this:
   catalog
     .stockBadge(plantName(this, alias))
     .should('have.text', label)
-    .and('have.css', 'background-color', BADGE_COLOURS[colour]);
+    .and('have.css', 'background-color', COLOURS[colour]);
 });
 
 Then('the card for {string} does not show the number {int}', function (this: M6World, alias: string, number: number) {

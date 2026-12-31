@@ -1,6 +1,6 @@
 import { Then, When } from '@badeball/cypress-cucumber-preprocessor';
 import { CatalogPage, PlantDetailsPage } from '../../pages';
-import { BADGE_COLOURS, M6World, plantName } from './context';
+import { COLOURS, M6World, plantName } from './context';
 
 const catalog = new CatalogPage();
 const details = new PlantDetailsPage();
@@ -33,7 +33,7 @@ Then('the price shown is {string}', function (this: M6World, price: string) {
 });
 
 Then('the details show the {string} badge in {word}', function (this: M6World, label: string, colour: string) {
-  details.stockBadge().should('have.text', label).and('have.css', 'background-color', BADGE_COLOURS[colour]);
+  details.stockBadge().should('have.text', label).and('have.css', 'background-color', COLOURS[colour]);
 });
 
 Then('the Buy button on the details is {word}', function (this: M6World, state: string) {
