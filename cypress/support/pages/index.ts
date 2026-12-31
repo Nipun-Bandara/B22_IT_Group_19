@@ -6,3 +6,4 @@ export * from './LoginPage';
 export * from './MyPurchasesPage';
 export * from './PlantDetailsPage';
 export * from './SalesPage';
+export * from './SellPlantPage';
