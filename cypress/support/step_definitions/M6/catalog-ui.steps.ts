@@ -1,6 +1,6 @@
 import { DataTable, Then, When } from '@badeball/cypress-cucumber-preprocessor';
 import { CatalogPage } from '../../pages';
-import { M6World, nameTag, plantName } from './context';
+import { BADGE_COLOURS, M6World, nameTag, plantName } from './context';
 
 const catalog = new CatalogPage();
 
@@ -35,4 +35,23 @@ Then('the catalog page shows exactly these plants, in order:', function (this: M
   catalog.plantNames().should(($names) => {
     expect([...$names].map((name) => name.textContent), 'plants on the page').to.deep.equal(expected);
   });
+});
+
+When('a guest finds the card for {string} in the Plant Catalog', function (this: M6World, alias: string) {
+  catalog.open().searchFor(plantName(this, alias));
+});
+
+Then('the card for {string} shows the {string} badge in {word}', function (this: M6World, alias: string, label: string, colour: string) {
+  catalog
+    .stockBadge(plantName(this, alias))
+    .should('have.text', label)
+    .and('have.css', 'background-color', BADGE_COLOURS[colour]);
+});
+
+Then('the card for {string} does not show the number {int}', function (this: M6World, alias: string, number: number) {
+  catalog.card(plantName(this, alias)).invoke('text').should('not.match', new RegExp(`\\b${number}\\b`));
+});
+
+Then('the Buy button on the card for {string} is {word}', function (this: M6World, alias: string, state: string) {
+  catalog.buyButton(plantName(this, alias)).should(state === 'enabled' ? 'be.enabled' : 'be.disabled');
 });

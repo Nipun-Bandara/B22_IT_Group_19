@@ -8,6 +8,12 @@ export interface M6World extends World {
   purchaseId: number;
 }
 
+export const BADGE_COLOURS: Record<string, string> = {
+  red: 'rgb(220, 53, 69)',
+  orange: 'rgb(253, 126, 20)',
+  green: 'rgb(25, 135, 84)',
+};
+
 Before(function (this: M6World) {
   delete this.nameTag;
 });
