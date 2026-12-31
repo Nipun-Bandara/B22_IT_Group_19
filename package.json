@@ -1,0 +1,24 @@
+{
+  "name": "qa-training-app-tests",
+  "version": "1.0.0",
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run",
+    "test:smoke": "cypress run --env tags=@smoke",
+    "test:api": "cypress run --env tags=@api",
+    "test:ui": "cypress run --env tags=@ui",
+    "test:regression": "cypress run --env tags=\"not @known-bug\"",
+    "test:known-bugs": "cypress run --env tags=@known-bug",
+    "typecheck": "tsc --noEmit"
+  },
+  "description": "Automated API and UI tests for the QA Training App (IS4600, Group 19)",
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "@types/node": "^26.6.12",
+    "cypress": "^16.7.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}
