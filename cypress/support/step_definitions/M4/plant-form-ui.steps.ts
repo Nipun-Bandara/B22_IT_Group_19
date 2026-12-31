@@ -24,10 +24,6 @@ Given('the admin goes from the plant list to the Add Plant page', function () {
   plantsPage.open().goToAddPlant();
 });
 
-Given('the plant {string} has been deleted', function (this: M4World, alias: string) {
-  PlantApi.remove(this.adminToken, this.plants[alias].id).its('status').should('eq', 200);
-});
-
 When(
   'the admin saves a new plant {string} in {string} with price {string} and quantity {string}',
   function (this: M4World, base: string, categoryAlias: string, price: string, quantity: string) {
@@ -79,13 +75,6 @@ Then('the new plant is in the plant list with price {string} and quantity {strin
 
 Then('the message {string} is shown below {string}', function (message: string, field: PlantFormField) {
   plantFormPage.fieldError(field).should('be.visible').and('have.text', message);
-});
-
-Then('no plant is saved in {string}', function (this: M4World, categoryAlias: string) {
-  PlantApi.list(this.adminToken, { categoryId: this.categories[categoryAlias].id }).then((response) => {
-    expect(response.status, 'list plants').to.eq(200);
-    expect(response.body.data!.content, 'plants in the category').to.deep.eq([]);
-  });
 });
 
 Then('the Category dropdown lists these sub-categories under their main category:', function (this: M4World, table: DataTable) {

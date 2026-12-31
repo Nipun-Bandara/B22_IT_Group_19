@@ -1,15 +1,10 @@
-import { DataTable, Given, Then, When } from '@badeball/cypress-cucumber-preprocessor';
-import { createSale } from '../../data/factories';
+import { DataTable, Then, When } from '@badeball/cypress-cucumber-preprocessor';
 import { uniquePlantName } from '../../data/unique';
 import { ConfirmDialog, PlantsPage } from '../../pages';
 import { M4World } from './context';
 
 const plantsPage = new PlantsPage();
 const confirmDialog = new ConfirmDialog();
-
-Given('the admin has already sold {int} of {string}', function (this: M4World, quantity: number, alias: string) {
-  createSale(this.adminToken, this.plants[alias].id, quantity);
-});
 
 When('the admin filters the plant list by the category {string}', function (this: M4World, alias: string) {
   plantsPage.open().filterByCategory(this.categories[alias].name);
