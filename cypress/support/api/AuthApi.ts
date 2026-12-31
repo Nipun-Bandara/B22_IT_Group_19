@@ -23,13 +23,13 @@ export class AuthApi {
   }
 
   static adminToken(): Cypress.Chainable<string> {
-    return AuthApi.adminLogin(Cypress.env('adminUsername'), Cypress.env('adminPassword')).then((response) => {
+    return AuthApi.adminLogin(Cypress.expose('adminUsername'), Cypress.expose('adminPassword')).then((response) => {
       expect(response.status, 'admin login').to.eq(200);
       return response.body.data!.token;
     });
   }
 
-  static clientToken(username = Cypress.env('clientUsername'), password = Cypress.env('clientPassword')): Cypress.Chainable<string> {
+  static clientToken(username = Cypress.expose('clientUsername'), password = Cypress.expose('clientPassword')): Cypress.Chainable<string> {
     return AuthApi.clientLogin(username, password).then((response) => {
       expect(response.status, `client login as ${username}`).to.eq(200);
       return response.body.data!.token;

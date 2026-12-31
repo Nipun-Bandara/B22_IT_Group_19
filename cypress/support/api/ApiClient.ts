@@ -2,7 +2,7 @@ import { ApiBody, ApiResponse, Query } from './types';
 
 export interface RequestOptions {
   token?: string;
-  body?: unknown;
+  body?: Cypress.RequestBody;
   qs?: Query;
   headers?: Record<string, string>;
 }

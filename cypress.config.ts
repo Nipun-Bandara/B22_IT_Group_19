@@ -14,7 +14,7 @@ export default defineConfig({
     video: false,
     screenshotOnRunFailure: true,
     retries: 0,
-    env: {
+    expose: {
       adminUsername: 'admin',
       adminPassword: 'Admin@123',
       clientUsername: 'user',

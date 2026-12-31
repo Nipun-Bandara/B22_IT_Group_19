@@ -3,7 +3,6 @@ cypress/screenshots/
 cypress/videos/
 cypress/downloads/
 reports/
-cypress.env.json
 app/*.jar
 .DS_Store
 .vscode/
