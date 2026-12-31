@@ -1,0 +1,34 @@
+name: qa-training-app
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: qa_training_app
+      MYSQL_USER: qa_user
+      MYSQL_PASSWORD: Qa@12345
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  app:
+    image: eclipse-temurin:21-jre
+    working_dir: /app
+    command: ["java", "-jar", "qa-training-app.jar"]
+    volumes:
+      - ./app/qa-training-app.jar:/app/qa-training-app.jar:ro
+      - ./app/application.yml:/app/application.yml:ro
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/qa_training_app?serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+    ports:
+      - "8081:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+volumes:
+  mysql-data:
