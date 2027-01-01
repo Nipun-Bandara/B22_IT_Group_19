@@ -69,6 +69,7 @@ When('the admin changes the price of {string} to {float}', function (this: M2Wor
     .then((token) => PlantApi.update(token, id, { name, categoryId, price, quantity }))
     .then((response) => {
       expect(response.status, `change the price of ${alias}`).to.eq(200);
+      expect(response.body.message, 'message').to.eq('Plant updated successfully');
       expect(response.body.data!.price, 'new price').to.eq(price);
     });
 });
