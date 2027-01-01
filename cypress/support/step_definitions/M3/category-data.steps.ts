@@ -36,11 +36,19 @@ Given('the category {string} has been deleted', function (this: M3World, alias: 
   CategoryApi.remove(this.adminToken, this.categories[alias].id).its('status').should('eq', 200);
 });
 
-Then('the category {string} still exists', function (this: M3World, alias: string) {
-  CategoryApi.get(this.adminToken, this.categories[alias].id).then((response) => {
+function expectUnchanged(world: M3World, alias: string): void {
+  CategoryApi.get(world.adminToken, world.categories[alias].id).then((response) => {
     expect(response.status, `get category ${alias}`).to.eq(200);
-    expect(response.body.data, `category ${alias}`).to.deep.eq(this.categories[alias]);
+    expect(response.body.data, `category ${alias}`).to.deep.eq(world.categories[alias]);
   });
+}
+
+Then('the category {string} still exists', function (this: M3World, alias: string) {
+  expectUnchanged(this, alias);
+});
+
+Then('the category {string} still has its name and parent', function (this: M3World, alias: string) {
+  expectUnchanged(this, alias);
 });
 
 Then('the category {string} no longer exists', function (this: M3World, alias: string) {
