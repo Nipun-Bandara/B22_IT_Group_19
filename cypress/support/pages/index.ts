@@ -1,6 +1,8 @@
 export * from './BasePage';
 export * from './BuyPlantPage';
 export * from './CatalogPage';
+export * from './CategoriesPage';
+export * from './CategoryFormPage';
 export * from './ConfirmDialog';
 export * from './DashboardPage';
 export * from './LoginPage';
@@ -8,3 +10,4 @@ export * from './MyPurchasesPage';
 export * from './PlantDetailsPage';
 export * from './SalesPage';
 export * from './UsersPage';
+export * from './SellPlantPage';
