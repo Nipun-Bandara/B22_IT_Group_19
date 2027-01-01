@@ -6,6 +6,8 @@ export * from './CategoryFormPage';
 export * from './ConfirmDialog';
 export * from './DashboardPage';
 export * from './LoginPage';
+export * from './PlantFormPage';
+export * from './PlantsPage';
 export * from './MyPurchasesPage';
 export * from './PlantDetailsPage';
 export * from './SalesPage';
